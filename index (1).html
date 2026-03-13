@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Volleyball Team Manager</title>
+</head>
+<body>
+
+  <h1 id="pageTitle">🏐 Volleyball Team Manager</h1>
+
+  <div>
+    <button onclick="showTab('players')">Players</button>
+    <button onclick="showTab('matches')">Matches</button>
+    <button onclick="showTab('scores')">Scores</button>
+  </div>
+
+  <hr>
+
+  <!-- PLAYERS TAB -->
+  <div id="tab-players">
+    <h2>Add Player</h2>
+    <input type="text" id="playerName" placeholder="Player name"> <br><br>
+    <input type="number" id="playerNumber" placeholder="Jersey number"> <br><br>
+    <select id="playerPosition">
+      <option value="">Select position</option>
+      <option value="Setter">Setter</option>
+      <option value="Outside Hitter">Outside Hitter</option>
+      <option value="Middle Blocker">Middle Blocker</option>
+      <option value="Libero">Libero</option>
+      <option value="Opposite">Opposite</option>
+    </select> <br><br>
+    <input type="text" id="playerNationality" placeholder="Nationality"> <br><br>
+    <button onclick="addPlayer()">Add Player</button>
+
+    <h2>Search Players</h2>
+    <input type="text" id="searchInput" placeholder="Search by name or position..."> <br><br>
+    <button onclick="searchPlayers()">Search</button>
+    <button onclick="showAllPlayers()">Show All</button>
+
+    <h2>Player List (<span id="playerCount">0</span> players)</h2>
+    <div id="playerList"></div>
+  </div>
+
+  <!-- MATCHES TAB -->
+  <div id="tab-matches" style="display:none;">
+    <h2>Schedule a Match</h2>
+    <input type="text" id="opponent" placeholder="Opponent team"> <br><br>
+    <input type="date" id="matchDate"> <br><br>
+    <input type="text" id="matchVenue" placeholder="Venue"> <br><br>
+    <select id="matchType">
+      <option value="League">League</option>
+      <option value="Cup">Cup</option>
+      <option value="Friendly">Friendly</option>
+      <option value="Tournament">Tournament</option>
+    </select> <br><br>
+    <button onclick="addMatch()">Add Match</button>
+
+    <h2>Match Schedule</h2>
+    <div id="matchList"></div>
+  </div>
+
+  <!-- SCORES TAB -->
+  <div id="tab-scores" style="display:none;">
+    <h2>Update Score</h2>
+    <select id="matchSelect">
+      <option value="">-- Select a match --</option>
+    </select> <br><br>
+    <input type="number" id="ourScore" placeholder="Our sets won (0-3)"> <br><br>
+    <input type="number" id="theirScore" placeholder="Their sets won (0-3)"> <br><br>
+    <button onclick="updateScore()">Save Score</button>
+
+    <h2>Results</h2>
+    <div id="resultList"></div>
+
+    <h2>Season Summary</h2>
+    <div id="summary"></div>
+  </div>
+
+  <br>
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
